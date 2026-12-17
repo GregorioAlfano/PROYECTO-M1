@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TurnoClaro · Página de oportunidad</title>
+<style>
+:root{--bg:#f6f7f5;--ink:#1b2422;--muted:#56625f;--line:#d5dcd9;--card:#fff;--acc:#1d6b6f;--soft:#e3f0ef;--warn:#fff3d4;--warnl:#e5c46a;--sim:#eef0ff}
+@media (prefers-color-scheme:dark){:root{--bg:#121816;--ink:#e7eeec;--muted:#9fb0ab;--line:#2c3a37;--card:#19221f;--acc:#6bbcbd;--soft:#1d3433;--warn:#2e2810;--warnl:#7a6524;--sim:#222640}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+h2{font-size:1.35rem;margin:42px 0 6px;padding-top:6px;border-top:2px solid var(--acc)}
+h3{font-size:1.05rem;margin:22px 0 6px}
+p{margin:8px 0;max-width:72ch}
+.kicker{font:600 .75rem/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin:0 0 8px}
+.lead{color:var(--muted);max-width:70ch}
+.notice{background:var(--warn);border:1px solid var(--warnl);border-radius:10px;padding:12px 16px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.tag{display:inline-block;font:600 .7rem/1 ui-monospace,Menlo,monospace;padding:3px 7px;border-radius:999px;background:var(--sim);border:1px solid var(--line);white-space:nowrap}
+.hz{font:600 .75rem/1 ui-monospace,Menlo,monospace;color:var(--acc);white-space:nowrap}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.92rem}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:9px 11px;vertical-align:top;text-align:left}
+th:last-child,td:last-child{border-right:0}
+tr:last-child td{border-bottom:0}
+thead th{background:var(--soft);font-size:.82rem}
+tbody th{background:var(--soft);font-weight:700;width:112px}
+.tree{margin:14px 0;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.goal{background:var(--acc);color:var(--bg);border-radius:10px;padding:12px 14px;font-weight:600}
+.branches{list-style:none;margin:0 0 0 14px;padding:0 0 0 16px;border-left:2px solid var(--acc)}
+.branches li{position:relative;margin:12px 0;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.branches li::before{content:"";position:absolute;left:-16px;top:22px;width:14px;border-top:2px solid var(--acc)}
+.branches b{display:block}
+.meta{color:var(--muted);font-size:.88rem}
+ol,ul{max-width:74ch}
+li{margin:4px 0}
+footer{margin-top:44px;color:var(--muted);font-size:.88rem}
+@media (max-width:640px){main{padding:20px 14px 48px}}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">TurnoClaro · Del pedido al problema · Paso 5</p>
+<h1>Página de oportunidad: los turnos se pierden porque avisar no es fácil</h1>
+<p class="lead">El pedido fue "recordatorios por mensaje antes de fin de trimestre". Esta página lo cuestiona con lo que se encontró en cuatro entrevistas y en el kit, y propone qué hacer y qué validar con personas reales.</p>
+<div class="notice"><strong>Evidencia simulada.</strong> Todo lo que viene de entrevistas (HZ-01 a HZ-12) lo dijeron agentes-persona, no personas reales. Sirve para orientar y se valida antes de decidir. Los números del reporte (F5) y los textos del kit (F1 a F7) sí son del caso. El detalle y las citas están en <code>sintesis-rastreable.md</code>.</div>
+
+<h2>1. Problema priorizado</h2>
+<div class="card">
+<p><strong>Quien no va a poder ir a un turno no tiene una forma fácil de avisar a tiempo, así que el turno queda ocupado hasta el cierre del día y se cuenta como "Ausente".</strong> El horario se pierde aunque haya gente esperando uno antes.</p>
+<p class="meta">Evidencia: Héctor llamó tres veces y daba ocupado <span class="hz">HZ-02</span>; Marta no llega a atender la mitad de las llamadas y hay avisos que no puede cancelar por la regla de 24 h <span class="hz">HZ-02, HZ-03</span>; el cuaderno de espera solo se usa si hay un rato <span class="hz">HZ-04</span>; Lucía posterga hasta llamar para cambiar un turno <span class="hz">HZ-01</span>. En el kit: BUG-57 (F2), Vale en F4 [01:36] y la nota al pie del reporte (F5). <span class="tag">SIMULADA + KIT</span></p>
+</div>
+
+<h2>2. Journey</h2>
+<p>Cada dolor está vinculado a un hallazgo (HZ) de la síntesis.</p>
+
+<h3>Journey del paciente</h3>
+<div class="scroll"><table>
+<thead><tr><th></th><th>1. Sacar el turno</th><th>2. Esperar la fecha</th><th>3. Darse cuenta de que no va</th><th>4. Avisar o cambiar</th><th>5. Después</th></tr></thead>
+<tbody>
+<tr><th>Acciones</th><td>Llama por teléfono a la clínica y la recepción le da fecha.</td><td>Lo agenda con alarma, o lo deja en un mail que a veces mira otra persona.</td><td>Mejora o lo resuelve en otro lado, o le cambian los planes.</td><td>Llama a la clínica para avisar o cambiar.</td><td>Falta; nadie de la clínica lo contacta.</td></tr>
+<tr><th>Emociones</th><td>Fiaca y ansiedad antes de llamar; alivio al terminar.</td><td>Tranquilidad si agendó; "una cosita pendiente" si lo posterga.</td><td>Descuido: se acuerda tarde ("me acordé recién el día anterior").</td><td>Frustración al encontrar ocupado; culpa por dejar un lugar vacío.</td><td>"Eso me da cosa": le preocupa que otro se haya quedado sin turno.</td></tr>
+<tr><th>Dolores</th><td>Llamar cuesta y se posterga <span class="hz">HZ-01</span>.</td><td>El mail de confirmación puede no llegarle a quien tiene el turno <span class="hz">HZ-06</span>. Quien lo agenda con alarma no falta; ahí un recordatorio suma poco <span class="hz">HZ-08</span>.</td><td>El turno dado con semanas de anticipación puede dejar de hacer falta <span class="hz">HZ-05</span>.</td><td>La línea da ocupado y deja de insistir <span class="hz">HZ-02</span>. Con menos de 24 h no se puede cancelar <span class="hz">HZ-03</span>.</td><td>Nadie lo contacta ni se entera de por qué <span class="hz">HZ-10</span>. No falta por desinterés <span class="hz">HZ-09</span>.</td></tr>
+</tbody></table></div>
+
+<h3>Journey de la recepción</h3>
+<div class="scroll"><table>
+<thead><tr><th></th><th>1. Atender teléfono y mostrador</th><th>2. Recibir avisos</th><th>3. Intentar cancelar</th><th>4. Cubrir el hueco</th><th>5. Cierre del día</th></tr></thead>
+<tbody>
+<tr><th>Acciones</th><td>De 8 a 11 atiende a quien está en el mostrador mientras suena el teléfono.</td><td>Algunos pacientes llaman a la mañana para avisar que no vienen.</td><td>Abre el turno y toca Cancelar.</td><td>Busca en el cuaderno a quién llamar y marca a mano.</td><td>Repasa lo pendiente antes de irse y anota huecos en el cuaderno.</td></tr>
+<tr><th>Emociones</th><td>Agobio: "entre una cosa y otra se te va el día".</td><td>Presión por no llegar a todo.</td><td>Impotencia: el botón está apagado.</td><td>Alivio si la persona atiende; estrés si hay fila.</td><td>Cansancio.</td></tr>
+<tr><th>Dolores</th><td>La mitad de las llamadas no se atiende <span class="hz">HZ-02</span>.</td><td>Un solo teléfono y los avisos llegan tarde <span class="hz">HZ-02, HZ-03</span>.</td><td>Con menos de 24 h el turno queda y pasa a Ausente aunque avisó <span class="hz">HZ-03</span>.</td><td>La lista está fuera de la plataforma y solo se usa con un rato libre <span class="hz">HZ-04</span>.</td><td>Ve cómo el sistema pasa a Ausentes a quienes avisaron <span class="hz">HZ-03</span>. No contó un caso de registrar a los atendidos (hipótesis H7 sin evidencia).</td></tr>
+</tbody></table></div>
+
+<h2>3. Árbol de oportunidades</h2>
+<div class="tree">
+<div class="goal">Resultado deseado: bajar los turnos que terminan con el horario vacío, de 18,9% "Ausente" (julio a septiembre, tres clínicas, F5) a 15% en un trimestre. Meta propuesta: el kit no define una; hay que fijarla con Andrés y Carla.</div>
+<ul class="branches">
+<li><b>O1 · Quien no puede ir no tiene cómo avisar a tiempo (HZ-01, HZ-02, HZ-03, HZ-09, HZ-10; 3 de 4 personas)</b><span class="meta">Impacto alto · Frecuencia 3 de 4 · Evidencia media (simulada + BUG-57)</span></li>
+<li><b>O2 · El reporte no separa a quien avisó de quien no vino (HZ-03; 1 de 4 y tres documentos del kit)</b><span class="meta">Impacto medio, pero habilita medir todo lo demás · Frecuencia: todos los reportes · Evidencia media-alta (F2, F4, F5 + simulada)</span></li>
+<li><b>O3 · Los horarios que se liberan se pierden (HZ-04, HZ-03; 1 de 4)</b><span class="meta">Impacto alto en traumatología y clínica médica · Frecuencia: cada hueco · Evidencia media-baja (una recepcionista simulada)</span></li>
+<li><b>O4 · El mail de confirmación no le llega a quien tiene el turno, y el olvido casi no aparece (HZ-06, HZ-07, HZ-08, HZ-11; 3 de 4)</b><span class="meta">Impacto incierto · Frecuencia baja en lo entrevistado · Evidencia baja (dos pacientes simulados)</span></li>
+<li><b>O5 · Turnos que dejaron de hacer falta quedan ocupados (HZ-05; 1 de 4)</b><span class="meta">Impacto medio · Frecuencia desconocida · Evidencia baja; se resuelve en parte con O1</span></li>
+</ul>
+</div>
+<p><strong>Prioridad:</strong> O1, O2, O3, O4, O5. O1 va primero porque lo mencionan tres de cuatro personas, tiene respaldo en el kit (BUG-57, HU-32) y es lo que deja el horario vacío. O2 va segunda porque es barata y permite saber cuánto es falta y cuánto es aviso tardío (PA-02).</p>
+
+<h2>4. Respuesta al pedido original</h2>
+<div class="card">
+<p><strong>Qué haría con los recordatorios:</strong> no los construiría solos ni prometería a Los Aromos que resuelven el ausentismo. En lo entrevistado el olvido casi no aparece (HZ-07) y Cuentas misma reconoce que no sabe si es la única causa (HZ-11). Pero un recordatorio puede servir si trae una forma de avisar.</p>
+<ol>
+<li><strong>Medir primero (O2):</strong> separar en el reporte los "Ausentes" que avisaron de los que no, o al menos pedir a la recepción de Los Aromos una muestra de una semana. Resuelve BUG-57, hoy en prioridad baja.</li>
+<li><strong>Revisar la regla de 24 h (O1):</strong> es la decisión D-04; averiguar quién la pidió (PA-06). Probar que el paciente pueda avisar "no voy" sin cancelar solo, para que la recepción decida y la clínica no pierda el control, que es lo que pidió Cuentas con HU-31.</li>
+<li><strong>Recordatorio por mail (O4):</strong> es lo más barato según Nico (F4 [04:30]). Se podría probar con el aviso de "no voy" incluido. Es una hipótesis: Andrés dijo que por ahora no se reciben respuestas (F4 [05:15]).</li>
+<li><strong>Para Los Aromos:</strong> ir con una fecha para el primer paso y el plan completo, sin repetir el "hasta 80%" del folleto (F6), que no se verificó (PA-09).</li>
+</ol>
+<p><strong>Por qué:</strong> la evidencia apunta más a "no puedo avisar" que a "me olvidé". El pedido coincide en una parte: avisar antes del turno. No coincide en que sea la causa principal ni en que alcance con un mensaje de ida.</p>
+</div>
+
+<h2>5. Qué validaría con personas reales</h2>
+<table>
+<thead><tr><th>A quién</th><th>Qué quiero saber</th></tr></thead>
+<tbody>
+<tr><td>8 a 10 pacientes de Los Aromos con un turno en estado Ausente el último trimestre</td><td>Por qué no fueron, si avisaron y cómo. Mezclar a quienes avisaron con quienes no.</td></tr>
+<tr><td>3 o 4 personas de recepción de distintas clínicas, de mañana y de tarde</td><td>Cuántos avisos llegan con menos de 24 h, qué hacen con ellos y cómo cubren huecos. Incluir observación de un día de trabajo.</td></tr>
+<tr><td>Dirección y administración de Los Aromos</td><td>Qué más los hace mirar a AvisaTurno además de los recordatorios, y qué plazo necesitan (PA-10).</td></tr>
+<tr><td>Profesionales de traumatología y clínica médica</td><td>Qué ausencias ven y cuánto pesan; la mirada que faltó en las entrevistas.</td></tr>
+<tr><td>Líder técnico y Head of Product</td><td>Si se puede registrar el aviso del paciente, quién pidió la regla de 24 h y si sigue la fecha de recordatorios (PA-02, PA-03, PA-06).</td></tr>
+</tbody></table>
+
+<footer>Base de conocimiento: <code>base-de-conocimiento/</code> · Hipótesis: <code>investigacion/hipotesis-y-plan.md</code> · Síntesis: <code>sintesis-rastreable.md</code></footer>
+</main>
+</body>
+</html>
